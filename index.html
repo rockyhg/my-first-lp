@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>CAFÉ ROCKY | 自家焙煎スペシャルティコーヒー</title>
+  <meta name="description" content="CAFÉ ROCKY は、自家焙煎のスペシャルティコーヒーと手づくりのフード・スイーツを楽しめるコーヒーショップです。">
+  <meta name="theme-color" content="#17131a">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231d1613'/%3E%3Cpath d='M4 24 L13 9 L17.5 16 L21 12 L28 24 Z' fill='none' stroke='%23e9a765' stroke-width='2' stroke-linejoin='round'/%3E%3C/svg%3E">
+
+  <!-- Web フォント(Google Fonts) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Shippori+Mincho:wght@500;600&family=Zen+Kaku+Gothic+New:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#concept">本文へスキップ</a>
+
+  <!-- ========== ヘッダー / ナビゲーション ========== -->
+  <header class="site-header">
+    <div class="site-header__inner">
+      <a class="logo" href="#top" aria-label="CAFÉ ROCKY ページ上部へ">
+        <svg class="logo__mark" viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M1 22 L11 4 L16 12.5 L20 8 L31 22 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo__text">CAFÉ ROCKY</span>
+      </a>
+
+      <button class="nav-toggle" type="button" aria-controls="global-nav" aria-expanded="false" aria-label="メニューを開く">
+        <span class="nav-toggle__bar"></span>
+        <span class="nav-toggle__bar"></span>
+      </button>
+
+      <nav class="global-nav" id="global-nav" aria-label="メインナビゲーション">
+        <ul class="global-nav__list">
+          <li><a class="global-nav__link" href="#concept">Concept</a></li>
+          <li><a class="global-nav__link" href="#menu">Menu</a></li>
+          <li><a class="global-nav__link" href="#access">Access</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ========== ヒーロー(メインビジュアル) ========== -->
+    <section class="hero" id="top">
+      <!-- 山並みのイラスト(SVG) -->
+      <svg class="hero__scene" viewBox="0 0 1440 600" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+        <defs>
+          <radialGradient id="sun-glow">
+            <stop offset="0%" stop-color="#f6cf8f" stop-opacity="0.55"/>
+            <stop offset="45%" stop-color="#e9a765" stop-opacity="0.18"/>
+            <stop offset="100%" stop-color="#e9a765" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+        <g class="hero__sun">
+          <circle cx="1040" cy="250" r="230" fill="url(#sun-glow)"/>
+          <circle cx="1040" cy="250" r="68" fill="#f6cf8f"/>
+        </g>
+        <path class="ridge ridge--far" d="M0,420 L120,390 L220,410 L340,350 L430,390 L540,330 L640,370 L760,280 L860,330 L960,250 L1080,330 L1200,240 L1320,310 L1440,270 L1440,600 L0,600 Z"/>
+        <path class="ridge ridge--mid" d="M0,480 L100,450 L200,470 L290,395 L420,450 L520,390 L610,440 L700,380 L820,440 L940,340 L1040,410 L1160,360 L1280,430 L1440,370 L1440,600 L0,600 Z"/>
+        <path class="ridge ridge--front" d="M0,500 L90,470 L200,500 L330,440 L410,476 L500,430 L620,500 L740,440 L850,500 L980,420 L1090,490 L1210,450 L1330,510 L1440,460 L1440,600 L0,600 Z"/>
+        <path class="ridge ridge--base" d="M0,560 L160,520 L300,550 L460,500 L600,548 L760,512 L900,556 L1060,516 L1220,552 L1340,528 L1440,548 L1440,600 L0,600 Z"/>
+      </svg>
+
+      <div class="container hero__content">
+        <p class="hero__eyebrow">Specialty Coffee &amp; Roastery — Since 2018</p>
+        <h1 class="hero__title">CAFÉ <br class="sp-only">ROCKY</h1>
+        <p class="hero__lead">岩山のふもとで焙煎する、<br class="sp-only">深くてやさしい一杯。</p>
+        <p class="hero__text">毎朝、店内の焙煎機で少量ずつ焼き上げた豆を、<br class="pc-only">注文を受けてから一杯ずつハンドドリップでお出しします。</p>
+        <div class="hero__actions">
+          <a class="btn btn--primary" href="#menu">メニューを見る</a>
+          <a class="btn btn--ghost" href="#access">アクセス</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== コンセプト ========== -->
+    <section class="section concept" id="concept">
+      <div class="container concept__grid">
+        <div class="concept__intro reveal">
+          <p class="section-label">Concept</p>
+          <h2 class="section-title">Slow coffee,<br><em>solid as a rock.</em></h2>
+          <p class="concept__lead">急がず、ていねいに。<br>毎日飲みたくなる味を、変わらない品質で。</p>
+          <p class="concept__text">CAFÉ ROCKY は、豆の仕入れから焙煎、抽出までを一つの店内で行うコーヒーショップです。産地ごとの個性がきちんと伝わるように、焙煎の度合いと淹れ方を豆ごとに調整しています。</p>
+        </div>
+
+        <ol class="feature-list">
+          <li class="feature reveal">
+            <span class="feature__num">01</span>
+            <div>
+              <h3 class="feature__title">店内で毎朝焙煎</h3>
+              <p class="feature__text">5kg の小型焙煎機で、その日に使う分だけを焙煎。焙煎から 2 週間以内の豆だけを使います。</p>
+            </div>
+          </li>
+          <li class="feature reveal">
+            <span class="feature__num">02</span>
+            <div>
+              <h3 class="feature__title">一杯ずつハンドドリップ</h3>
+              <p class="feature__text">注文を受けてから豆を挽き、湯温と抽出時間を計って淹れます。提供まで 4 分ほどお待ちください。</p>
+            </div>
+          </li>
+          <li class="feature reveal">
+            <span class="feature__num">03</span>
+            <div>
+              <h3 class="feature__title">木と石の落ち着いた店内</h3>
+              <p class="feature__text">無垢材のカウンターと石張りの壁。全 24 席、電源と Wi-Fi もご利用いただけます。</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ========== メニュー ========== -->
+    <section class="section menu" id="menu">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label">Menu</p>
+          <h2 class="section-title">Our Menu</h2>
+          <p class="section-sub">コーヒーに合わせて選べる、手づくりのフードとスイーツ</p>
+        </header>
+
+        <!-- カテゴリー切り替えタブ -->
+        <div class="menu-tabs reveal" role="tablist" aria-label="メニューのカテゴリー">
+          <button class="menu-tab" type="button" role="tab" id="tab-coffee" aria-controls="panel-coffee" aria-selected="true">Coffee</button>
+          <button class="menu-tab" type="button" role="tab" id="tab-tea" aria-controls="panel-tea" aria-selected="false" tabindex="-1">Tea &amp; Others</button>
+          <button class="menu-tab" type="button" role="tab" id="tab-food" aria-controls="panel-food" aria-selected="false" tabindex="-1">Food</button>
+          <button class="menu-tab" type="button" role="tab" id="tab-sweets" aria-controls="panel-sweets" aria-selected="false" tabindex="-1">Sweets</button>
+        </div>
+
+        <!-- Coffee -->
+        <div class="menu-panel reveal" id="panel-coffee" role="tabpanel" aria-labelledby="tab-coffee" tabindex="0">
+          <ul class="menu-list">
+            <li class="menu-item">
+              <span class="disc disc--coffee" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">ロッキーブレンド <span class="badge">Signature</span></h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥520</p>
+                </div>
+                <p class="menu-item__en">Rocky Blend</p>
+                <p class="menu-item__desc">深煎りの看板ブレンド。ビターチョコのようなコクと、すっきりした後味。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--coffee-light" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">ハンドドリップ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥620</p>
+                </div>
+                <p class="menu-item__en">Single Origin Hand Drip</p>
+                <p class="menu-item__desc">週替わりのシングルオリジン 3 種からお選びいただけます。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--espresso" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">エスプレッソ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥420</p>
+                </div>
+                <p class="menu-item__en">Espresso</p>
+                <p class="menu-item__desc">ダブルショットで抽出。濃厚な甘みと香りを少量で楽しめます。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--latte" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">カフェラテ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥600</p>
+                </div>
+                <p class="menu-item__en">Caffè Latte</p>
+                <p class="menu-item__desc">エスプレッソにきめ細かいスチームミルクを合わせた定番。Hot&nbsp;/&nbsp;Iced</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--mocha" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">カフェモカ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥650</p>
+                </div>
+                <p class="menu-item__en">Caffè Mocha</p>
+                <p class="menu-item__desc">カカオ 70% のチョコレートソースを使った、甘さ控えめのモカ。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--coldbrew" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">水出しコーヒー</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥580</p>
+                </div>
+                <p class="menu-item__en">Cold Brew</p>
+                <p class="menu-item__desc">8 時間かけて水で抽出。苦みが少なく、まろやかな口あたり。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Tea & Others -->
+        <div class="menu-panel" id="panel-tea" role="tabpanel" aria-labelledby="tab-tea" tabindex="0" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <span class="disc disc--matcha" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">抹茶ラテ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥640</p>
+                </div>
+                <p class="menu-item__en">Matcha Latte</p>
+                <p class="menu-item__desc">宇治抹茶を一杯ずつ点ててミルクと合わせます。Hot&nbsp;/&nbsp;Iced</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--hojicha" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">ほうじ茶ラテ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥620</p>
+                </div>
+                <p class="menu-item__en">Hojicha Latte</p>
+                <p class="menu-item__desc">香ばしい焙じ茶とミルク。カフェインが少なめの一杯。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--chai" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">スパイスチャイ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥620</p>
+                </div>
+                <p class="menu-item__en">Spiced Chai</p>
+                <p class="menu-item__desc">カルダモン、シナモン、生姜を鍋で煮出した自家製チャイ。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--lemon" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">自家製レモネード</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥580</p>
+                </div>
+                <p class="menu-item__en">Homemade Lemonade</p>
+                <p class="menu-item__desc">国産レモンをはちみつに漬け込んだシロップで。ソーダ割りも可。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Food -->
+        <div class="menu-panel" id="panel-food" role="tabpanel" aria-labelledby="tab-food" tabindex="0" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <span class="disc disc--plate disc--toast" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">厚切りバタートースト</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥480</p>
+                </div>
+                <p class="menu-item__en">Thick Butter Toast</p>
+                <p class="menu-item__desc">4cm 厚の食パンに発酵バター。モーニングの定番です。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--croque" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">クロックムッシュ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥880</p>
+                </div>
+                <p class="menu-item__en">Croque Monsieur</p>
+                <p class="menu-item__desc">ハムとグリュイエールチーズ、自家製ベシャメルソースを重ねて焼き上げます。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--sandwich" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">スモークチキンサンド</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥980</p>
+                </div>
+                <p class="menu-item__en">Smoked Chicken Sandwich</p>
+                <p class="menu-item__desc">店内で燻製したチキンと季節の野菜を、カンパーニュで挟みました。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--quiche" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">季節野菜のキッシュプレート</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥1,080</p>
+                </div>
+                <p class="menu-item__en">Seasonal Quiche Plate</p>
+                <p class="menu-item__desc">月替わりのキッシュに、サラダとスープが付きます。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Sweets -->
+        <div class="menu-panel" id="panel-sweets" role="tabpanel" aria-labelledby="tab-sweets" tabindex="0" hidden>
+          <ul class="menu-list">
+            <li class="menu-item">
+              <span class="disc disc--plate disc--cheesecake" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">バスクチーズケーキ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥620</p>
+                </div>
+                <p class="menu-item__en">Basque Cheesecake</p>
+                <p class="menu-item__desc">表面を高温で焼き、中はなめらかに仕上げました。深煎りのコーヒーと好相性。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--chocolate" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">ガトーショコラ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥600</p>
+                </div>
+                <p class="menu-item__en">Gâteau au Chocolat</p>
+                <p class="menu-item__desc">小麦粉を使わず焼き上げた、濃厚な口どけのチョコレートケーキ。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--carrot" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">キャロットケーキ</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥580</p>
+                </div>
+                <p class="menu-item__en">Carrot Cake</p>
+                <p class="menu-item__desc">くるみとスパイスを効かせた生地に、クリームチーズのフロスティング。</p>
+              </div>
+            </li>
+            <li class="menu-item">
+              <span class="disc disc--plate disc--scone" aria-hidden="true"></span>
+              <div class="menu-item__body">
+                <div class="menu-item__head">
+                  <h3 class="menu-item__name">スコーン(2 個)</h3>
+                  <span class="menu-item__dots" aria-hidden="true"></span>
+                  <p class="menu-item__price">¥520</p>
+                </div>
+                <p class="menu-item__en">Scones</p>
+                <p class="menu-item__desc">プレーンと日替わりの 2 種。クロテッドクリームとジャムを添えて。</p>
+              </div>
+            </li>
+          </ul>
+        </div>
+
+        <p class="menu-note">※ 価格はすべて税込です。ドリンクはテイクアウトもご利用いただけます。</p>
+      </div>
+    </section>
+
+    <!-- ========== アクセス ========== -->
+    <section class="section access" id="access">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label">Access</p>
+          <h2 class="section-title">Visit Us</h2>
+          <p class="section-sub">岩見坂駅 南口から徒歩 4 分</p>
+        </header>
+
+        <div class="access__grid">
+          <div class="access__info reveal">
+            <p class="open-status" id="open-status" hidden></p>
+
+            <dl class="info-list">
+              <div class="info-list__row">
+                <dt>住所</dt>
+                <dd>〒150-0000<br>東京都渋谷区岩見坂 1-2-3 ロッキービル 1F</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>営業時間</dt>
+                <dd>
+                  月・水・木・金 8:00 – 19:00<br>
+                  土・日 9:00 – 20:00<br>
+                  <small>ラストオーダーは閉店の 30 分前</small>
+                </dd>
+              </div>
+              <div class="info-list__row">
+                <dt>定休日</dt>
+                <dd>火曜日</dd>
+              </div>
+              <div class="info-list__row">
+                <dt>電話</dt>
+                <dd><a href="tel:0300000000">03-0000-0000</a></dd>
+              </div>
+              <div class="info-list__row">
+                <dt>席数</dt>
+                <dd>
+                  24 席・全席禁煙<br>
+                  <small>カウンター 6 席 / テーブル 18 席</small>
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          <!-- 周辺の略図(SVG) -->
+          <figure class="access__map reveal">
+            <svg viewBox="0 0 560 420" preserveAspectRatio="xMidYMid slice" role="img" aria-labelledby="map-title">
+              <title id="map-title">岩見坂駅南口から CAFÉ ROCKY までの略図。駅前の通りを南へ進み、最初の交差点を左に曲がってすぐ。</title>
+              <rect class="map__bg" width="560" height="420"/>
+
+              <!-- 道路 -->
+              <g class="map__road">
+                <line x1="155" y1="70" x2="155" y2="420" stroke-width="18"/>
+                <line x1="0" y1="210" x2="560" y2="210" stroke-width="18"/>
+                <line x1="380" y1="70" x2="380" y2="420" stroke-width="10"/>
+                <line x1="155" y1="330" x2="560" y2="330" stroke-width="10"/>
+                <line x1="0" y1="330" x2="155" y2="330" stroke-width="10"/>
+              </g>
+
+              <!-- 公園と図書館(目印) -->
+              <rect class="map__park" x="244" y="100" width="116" height="84" rx="14"/>
+              <text class="map__park-label" x="302" y="147" text-anchor="middle">岩見公園</text>
+              <g class="map__wide-only">
+                <rect class="map__block" x="408" y="238" width="124" height="68" rx="10"/>
+                <text class="map__label" x="470" y="277" text-anchor="middle">図書館</text>
+              </g>
+
+              <!-- 線路と駅 -->
+              <line class="map__rail" x1="0" y1="62" x2="560" y2="62"/>
+              <line class="map__rail-dash" x1="0" y1="62" x2="560" y2="62"/>
+              <rect class="map__station" x="92" y="42" width="126" height="40" rx="8"/>
+              <text class="map__station-label" x="155" y="68" text-anchor="middle">岩見坂駅</text>
+              <text class="map__label" x="172" y="106">南口</text>
+
+              <!-- 駅からの道順 -->
+              <path class="map__route" d="M155,92 V210 H290 V238"/>
+              <text class="map__walk" x="172" y="160">徒歩 4 分</text>
+
+              <!-- 店舗の位置 -->
+              <circle class="map__pulse" cx="290" cy="250" r="12"/>
+              <circle class="map__pin" cx="290" cy="250" r="9"/>
+              <rect class="map__shop" x="226" y="270" width="128" height="30" rx="15"/>
+              <text class="map__shop-label" x="290" y="290" text-anchor="middle">CAFÉ ROCKY</text>
+
+              <!-- 方位 -->
+              <g class="map__compass" transform="translate(462 30)">
+                <path d="M0,-12 L5,6 L0,2 L-5,6 Z"/>
+                <text x="0" y="22" text-anchor="middle">N</text>
+              </g>
+            </svg>
+          </figure>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========== フッター ========== -->
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <a class="logo logo--footer" href="#top" aria-label="CAFÉ ROCKY ページ上部へ">
+        <svg class="logo__mark" viewBox="0 0 32 24" aria-hidden="true">
+          <path d="M1 22 L11 4 L16 12.5 L20 8 L31 22 Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+        </svg>
+        <span class="logo__text">CAFÉ ROCKY</span>
+      </a>
+      <ul class="site-footer__nav">
+        <li><a href="#concept">Concept</a></li>
+        <li><a href="#menu">Menu</a></li>
+        <li><a href="#access">Access</a></li>
+      </ul>
+      <p class="site-footer__copy">
+        <small>&copy; <span id="year">2026</span> CAFÉ ROCKY</small>
+        <small>※ 架空の店舗のデモサイトです。住所・電話番号は実在しません。</small>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
