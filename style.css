@@ -8,9 +8,10 @@
    5. コンセプト
    6. メニュー
    7. アクセス
-   8. フッター
-   9. スクロール時の表示アニメーション
-   10. 動きを減らす設定への対応
+   8. お問い合わせ
+   9. フッター
+   10. スクロール時の表示アニメーション
+   11. 動きを減らす設定への対応
    ========================================================== */
 
 /* ---------- 1. 変数・リセット ---------- */
@@ -25,6 +26,7 @@
   --accent-light: #e9a765;
   --dark: #1d1613;        /* アクセス・フッターの背景 */
   --dark-text: #f3ead9;
+  --error: #b3261e;       /* フォームのエラー表示 */
 
   /* フォント */
   --font-display: "Cormorant Garamond", "Shippori Mincho", "Hiragino Mincho ProN", serif;
@@ -200,6 +202,15 @@ button {
   background: #fff;
   border-color: #fff;
   color: var(--dark);
+}
+
+.btn--dark {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.btn--dark:hover {
+  background: var(--accent);
 }
 
 .skip-link {
@@ -399,6 +410,7 @@ button {
 
   .global-nav__list {
     display: flex;
+    align-items: center;
     gap: 40px;
   }
 
@@ -406,6 +418,40 @@ button {
     font-size: 1.1875rem;
     font-weight: 500;
     letter-spacing: 0.1em;
+  }
+}
+
+/* お問い合わせリンクは枠付きのボタン風にして、ほかのリンクと区別する */
+.global-nav__link--cta {
+  margin-top: 12px;
+  padding: 14px 40px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  transition: background-color 0.25s, border-color 0.25s, color 0.25s;
+}
+
+.global-nav__link--cta::after {
+  display: none;
+}
+
+.global-nav__link--cta:hover,
+.global-nav__link--cta.is-current {
+  background: var(--accent-light);
+  border-color: var(--accent-light);
+  color: var(--dark);
+}
+
+@media (min-width: 768px) {
+  .global-nav__link--cta {
+    margin-top: 0;
+    padding: 8px 22px;
+    font-size: 0.875rem;
+    letter-spacing: 0.08em;
   }
 }
 
@@ -979,7 +1025,112 @@ button {
   }
 }
 
-/* ---------- 8. フッター ---------- */
+/* ---------- 8. お問い合わせ ---------- */
+.contact-form {
+  display: grid;
+  gap: 28px;
+  max-width: 760px;
+  margin-inline: auto;
+}
+
+.form-label {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  font-family: var(--font-serif-jp);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.6;
+}
+
+.form-input {
+  display: block;
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid rgba(34, 26, 22, 0.28);
+  border-radius: 10px;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1rem; /* 16px 未満にすると iOS で入力時に画面が拡大される */
+  line-height: 1.6;
+  letter-spacing: 0.04em;
+  transition: border-color 0.25s, box-shadow 0.25s;
+}
+
+.form-input--textarea {
+  min-height: 180px;
+  resize: vertical;
+}
+
+.form-input::placeholder {
+  color: rgba(93, 80, 72, 0.6);
+}
+
+.form-input:hover {
+  border-color: rgba(34, 26, 22, 0.5);
+}
+
+.form-input:focus {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(165, 83, 31, 0.18);
+}
+
+/* 入力内容に問題がある欄(script.js が aria-invalid を付ける) */
+.form-input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.form-input[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(179, 38, 30, 0.16);
+}
+
+.form-error {
+  margin-top: 8px;
+  color: var(--error);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  line-height: 1.6;
+}
+
+.form-error:empty {
+  display: none;
+}
+
+.form-actions {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  margin-top: 8px;
+}
+
+.form-actions .btn {
+  min-width: 240px;
+  padding-block: 16px;
+  border: 0;
+}
+
+.form-note {
+  color: var(--ink-soft);
+  font-size: 0.8125rem;
+  text-align: center;
+}
+
+@media (min-width: 768px) {
+  /* お名前とメールアドレスを横に並べる */
+  .contact-form {
+    grid-template-columns: 1fr 1fr;
+    column-gap: 32px;
+  }
+
+  .form-field--wide {
+    grid-column: 1 / -1;
+  }
+}
+
+/* ---------- 9. フッター ---------- */
 .site-footer {
   padding-block: 48px;
   border-top: 1px solid rgba(243, 234, 217, 0.12);
@@ -996,7 +1147,9 @@ button {
 
 .site-footer__nav {
   display: flex;
-  gap: 32px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px 28px;
   font-family: var(--font-display);
   font-size: 1.125rem;
   letter-spacing: 0.08em;
@@ -1018,7 +1171,7 @@ button {
   line-height: 1.7;
 }
 
-/* ---------- 9. スクロール時の表示アニメーション ---------- */
+/* ---------- 10. スクロール時の表示アニメーション ---------- */
 /* script.js が html に .js を付けたときだけ初期状態を非表示にする
    (JavaScript が動かない環境でも内容が読めるようにするため) */
 .js .reveal {
@@ -1035,7 +1188,7 @@ button {
 .js .feature.reveal:nth-child(2) { transition-delay: 0.1s; }
 .js .feature.reveal:nth-child(3) { transition-delay: 0.2s; }
 
-/* ---------- 10. 動きを減らす設定への対応 ---------- */
+/* ---------- 11. 動きを減らす設定への対応 ---------- */
 @media (prefers-reduced-motion: no-preference) {
   /* JavaScript が動かない場合でもページ内リンクをなめらかに移動させる */
   html {

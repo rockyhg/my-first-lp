@@ -39,6 +39,7 @@
           <li><a class="global-nav__link" href="#concept">Concept</a></li>
           <li><a class="global-nav__link" href="#menu">Menu</a></li>
           <li><a class="global-nav__link" href="#access">Access</a></li>
+          <li><a class="global-nav__link global-nav__link--cta" href="#contact">お問い合わせ</a></li>
         </ul>
       </nav>
     </div>
@@ -469,6 +470,43 @@
         </div>
       </div>
     </section>
+
+    <!-- ========== お問い合わせ ========== -->
+    <section class="section contact" id="contact">
+      <div class="container">
+        <header class="section-head reveal">
+          <p class="section-label">Contact</p>
+          <h2 class="section-title">Get in Touch</h2>
+          <p class="section-sub">ご予約・貸切・取材などのお問い合わせはこちらから</p>
+        </header>
+
+        <!-- 入力チェックとエラーメッセージの表示は script.js で行う -->
+        <form class="contact-form reveal" id="contact-form">
+          <div class="form-field">
+            <label class="form-label" for="contact-name">お名前 <span class="badge">必須</span></label>
+            <input class="form-input" type="text" id="contact-name" name="name" autocomplete="name" placeholder="例)山田 花子" aria-describedby="contact-name-error" required>
+            <p class="form-error" id="contact-name-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field">
+            <label class="form-label" for="contact-email">メールアドレス <span class="badge">必須</span></label>
+            <input class="form-input" type="email" id="contact-email" name="email" autocomplete="email" placeholder="例)name@example.com" aria-describedby="contact-email-error" required>
+            <p class="form-error" id="contact-email-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-field form-field--wide">
+            <label class="form-label" for="contact-message">お問い合わせ内容 <span class="badge">必須</span></label>
+            <textarea class="form-input form-input--textarea" id="contact-message" name="message" rows="6" placeholder="ご用件をご記入ください" aria-describedby="contact-message-error" required></textarea>
+            <p class="form-error" id="contact-message-error" aria-live="polite"></p>
+          </div>
+
+          <div class="form-actions form-field--wide">
+            <button class="btn btn--dark" type="submit">送信する</button>
+            <p class="form-note">※ デモサイトのため、入力内容は実際には送信されません。</p>
+          </div>
+        </form>
+      </div>
+    </section>
   </main>
 
   <!-- ========== フッター ========== -->
@@ -484,6 +522,7 @@
         <li><a href="#concept">Concept</a></li>
         <li><a href="#menu">Menu</a></li>
         <li><a href="#access">Access</a></li>
+        <li><a href="#contact">Contact</a></li>
       </ul>
       <p class="site-footer__copy">
         <small>&copy; <span id="year">2026</span> CAFÉ ROCKY</small>
