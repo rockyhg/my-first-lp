@@ -7,7 +7,8 @@
    5. メニューのタブ切り替え
    6. スクロール時の表示アニメーション
    7. 営業状況の表示
-   8. フッターの年号
+   8. お問い合わせフォームの入力チェック
+   9. フッターの年号
    ========================================================== */
 
 // CSS 側で「JavaScript が動いている」ことを判定できるようにする
@@ -228,5 +229,80 @@ function updateOpenStatus() {
 updateOpenStatus();
 setInterval(updateOpenStatus, 60 * 1000); // 1 分ごとに更新
 
-/* ---------- 8. フッターの年号 ---------- */
+/* ---------- 8. お問い合わせフォームの入力チェック ---------- */
+const contactForm = document.getElementById('contact-form');
+const contactFields = Array.from(contactForm.querySelectorAll('.form-input'));
+
+// 「@ の前後に文字があり、@ の後ろに . を含む」形式かどうかを調べる正規表現
+const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+// ブラウザ標準のエラー表示は使わず、下の処理で独自のメッセージを表示する
+contactForm.noValidate = true;
+
+// 入力欄(name 属性)ごとのチェック内容。
+// 問題があればエラーメッセージを、問題がなければ空文字を返す
+const validators = {
+  name(value) {
+    if (value === '') return 'お名前を入力してください。';
+    return '';
+  },
+  email(value) {
+    if (value === '') return 'メールアドレスを入力してください。';
+    if (!EMAIL_PATTERN.test(value)) {
+      return 'メールアドレスの形式が正しくありません(例:name@example.com)。';
+    }
+    return '';
+  },
+  message(value) {
+    if (value === '') return 'お問い合わせ内容を入力してください。';
+    return '';
+  },
+};
+
+// 1 つの入力欄をチェックしてエラーメッセージを表示する。問題がなければ true を返す
+function validateField(field) {
+  // 前後の空白を取り除いてから判定する(空白だけの入力は空欄として扱う)
+  const errorMessage = validators[field.name](field.value.trim());
+  const errorElement = document.getElementById(`${field.id}-error`);
+  const isValid = errorMessage === '';
+
+  errorElement.textContent = errorMessage;
+  field.setAttribute('aria-invalid', String(!isValid));
+
+  return isValid;
+}
+
+contactFields.forEach((field) => {
+  // 入力欄から離れたとき、何か入力されていればチェックする
+  // (空欄のチェックは送信時に行う。欄を通過しただけではエラーを出さない)
+  field.addEventListener('blur', () => {
+    if (field.value !== '') {
+      validateField(field);
+    }
+  });
+
+  // エラー表示中は、入力し直すたびに再チェックする(直した時点でエラーが消える)
+  field.addEventListener('input', () => {
+    if (field.getAttribute('aria-invalid') === 'true') {
+      validateField(field);
+    }
+  });
+});
+
+contactForm.addEventListener('submit', (event) => {
+  event.preventDefault(); // ページの再読み込みを止める
+
+  // すべての欄をチェックし、問題のある欄だけを取り出す
+  const invalidFields = contactFields.filter((field) => !validateField(field));
+
+  if (invalidFields.length > 0) {
+    invalidFields[0].focus(); // 最初のエラー欄にカーソルを移す
+    return;
+  }
+
+  alert('送信しました');
+  contactForm.reset();
+});
+
+/* ---------- 9. フッターの年号 ---------- */
 document.getElementById('year').textContent = new Date().getFullYear();
